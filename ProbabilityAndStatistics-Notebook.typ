@@ -851,6 +851,10 @@
   $ rho_(X_i X_j) = 0, i != j; D(X_i) = sigma_i^2 <= c $
   记$EE(X_i) = mu_i$，则该序列服从大数定律
   $ lim_(n->infinity) Pr(abs(1/n sum_(i=1)^n X_i - 1/n sum_(i=1)^n mu_i) < epsilon) = 1 $
+  #note[Markov 条件][
+    $ lim_(n->infinity) 1/n^2 D(sum_(i=1)^n X_i) = 0 $
+    实际上只需满足 Markov 条件即服从大数定律
+  ]
 ]
 #theorem[Khintchine 大数定律][
 
@@ -872,3 +876,77 @@
   则$(sum_(k=1)^n X_k)^star$依分布收敛到标准正态分布
   $ lim_(n->infinity) Pr((sum_(k=1)^n X_k)^star <= x) = Phi(x) $
 ]
+= 数理统计的预备知识
+== 数理统计的基本概念
+=== 总体与个体
+#definition[总体][
+  研究对象的全体称为总体
+]
+#definition[个体][
+  总体中的每个元素称为一个个体
+]
+=== 样本
+#definition[样本][
+
+  从总体$X$中随机抽出的若干个体称为样本，记为$(X_1, X_2, dots, X_n)$，容量为$n$]
+#definition[样本值][
+
+  对$(X_1, X_2, dots, X_n)$进行观察得到$n$个数据$(x_1, x_2, dots, x_n)$]
+#definition[简单随机样本][
+  + 同分布性
+  + 独立性
+]
+=== 统计量和样本矩
+#definition[统计量][
+
+  随机变量$g(X_1, X_2, dots, X_n)$为统计量，$g(x_1, x_2, dots, x_n)$为统计量的样本值
+]
+#definition[常用统计量][对应样本值用小写表示
+  - 样本均值：$overline(X) = 1/n sum_(i=1)^n X_i$
+  - 样本方差：$S^2 = 1/(n-1) sum_(i=1)^n (X_i - overline(X))^2$
+  - 样本标准差：$S = sqrt(S^2)$
+  - 样本的$k$阶原点矩：$M_k = 1/n sum_(i=1)^n X_i^k$
+  - 样本的$k$阶中心矩：$("CM")_k = 1/n sum_(i=1)^n (X_i - overline(X))^k$
+]
+#proposition[][
+  - $EE(overline(X)) = mu, D(overline(X)) = sigma^2 / n$
+  - $EE(S^2) = sigma^2$
+  - $sum_(i=1)^n (X_i - overline(X))^2 <= sum_(i=1)^n (X_i - c)^2$等号成立当且仅当$c=overline(X)$
+]
+
+#definition[顺序统计量][
+
+  将$(X_1, X_2, dots, X_n)$的样本值$(x_1, x_2, dots, x_n)$排序后得到
+  $ x_((1)) <= x_((2)) <= dots <= x_((n)) $
+  定义$X_((k))$取值为$x_((k))$，称$(X_((1)), X_((2)), dots, X_((n)))$为样本的顺序统计量
+
+  - 最小顺序统计量：$X_((1)) = min_(1 <= k <= n) {X_k}$
+  - 最大顺序统计量：$X_((n)) = max_(1 <= k <= n) {X_k}$
+  - 极差：$D_n = X_((n)) - X_((1))$
+  - 样本中位数
+  - 分位数
+]
+
+== 几个常用统计量的分布
+=== 正态分布
+#proposition[][
+
+  $X_1, X_2, dots, X_n$相互独立，$X_i tilde N(mu_i, sigma_i^2)$，则
+  $ sum_(i=1)^n a_i X_i tilde N(sum_(i=1)^n a_i mu_i,, sum_(i=1)^n a_i^2 sigma_i^2) $
+  特别地，当$X_i tilde N(mu, sigma^2)$，有
+  $ 1/n sum_(i=1)^n X_i tilde N(mu, sigma^2 /n) $
+]
+=== $chi^2$分布
+#definition[$chi^2$分布][
+
+  $X_i tilde N(0, 1)$且独立，$chi^2 = sum_(i=1)^n X_i^2 tilde chi^2 (n)$
+  $ f_(chi^2) (x) = cases(1/(2^(n/2) Gamma(n/2)) x^(n/2 - 1) e^(-x/2) quad &x>0, 0 quad &x<=0) $
+]
+#proposition[$chi^2$分布的性质][
+  + $chi^2 tilde chi^2 (n), EE(chi^2) = n, D(chi^2) = 2 n$
+  + $chi_1^2 tilde chi^2 (n_1), chi_2^2 tilde chi^2 (n_2)$, $chi_1^2, chi_2^2$独立，则$chi_1^2 + chi_2^2 tilde chi^2 (n_1 + n_2)$
+  + 当$n$很大时，$chi^2 tilde chi^2(n)$近似服从$N(n, 2n)$
+
+]
+=== $t$分布
+#definition[$t$分布][]
