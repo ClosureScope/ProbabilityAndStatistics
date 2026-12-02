@@ -949,4 +949,59 @@
 
 ]
 === $t$分布
-#definition[$t$分布][]
+#definition[$t$分布][
+
+  $X tilde N(0,1), Y tilde chi^2 (n)$，$X, Y$独立，$T = X / sqrt(Y \/ n) tilde t(n)$
+  $ f(t) = Gamma((n+1)/2) / (sqrt(n pi) Gamma(n/2)) (1 + t^2 / n)^(-(n+1)/2), - infinity < t < + infinity $
+]
+
+#proposition[$t$分布的性质][
+
+  $T tilde t(n)$
+  + $n = 1$，$t$分布就是 Cauchy 分布，期望不存在
+  + $n > 1$，期望存在且$EE(T) = 0$
+  + $n > 2$，方差存在且$D(T) = n/(n-2)$
+  + 当$n$很大时，$t$近似服从$N(0, 1)$
+]
+=== $F$分布
+#definition[$F$分布][
+
+  $U tilde chi^2(m), V tilde chi^2(n)$，且$U, V$独立，$F = (U\/m) / (V \/ n) tilde F(m, n)$
+  $
+    f(z) = cases(
+      (Gamma((m+n)/2))/(Gamma(m/2) Gamma(n/2))
+      (m/n)^(m/2) z^(m/2-1)
+      (1 + m/n z)^(-(m+n)/2) quad & z > 0,
+      0 quad & z <= 0
+    )
+  $
+]
+
+#proposition[$F$分布的性质][
+
+  + $F tilde F(m,n)$，则$1/F tilde F(n,m)$
+  + $F_(1-alpha) (m,n) = 1/(F_alpha (n,m))$
+]
+
+== 正态总体的抽样分布
+=== 单个正态总体的抽样分布
+#theorem[][
+
+  $X tilde N(mu, sigma^2)$，$(X_1, X_2, dots, X_n)$为$X$的简单随机样本
+  + $overline(X) tilde N(mu, sigma^2 / n)$
+  + $((n-1) S^2)/sigma^2 = sum_(i=1)^n ((X_i - overline(X))/ sigma)^2 tilde chi^2 (n-1)$
+  + $overline(X), S^2$独立
+  + $(overline(X) - mu) / (S \/ sqrt(n)) tilde t(n-1)$
+]
+=== 两个正态总体的抽样分布
+#theorem[][
+
+  $X tilde N(mu_1, sigma_1^2)$，$(X_1, X_2, dots, X_n)$为$X$的简单随机样本
+
+  $Y tilde N(mu_2, sigma_2^2)$，$(Y_1, Y_2, dots, Y_m)$为$Y$  的简单随机样本
+
+  两样本间相互独立
+
+  + $F = (S_1^2 sigma_2^2) / (S_2^2 sigma_1^2) tilde F(n-1, m-1)$
+  + 若$sigma_1^2 = sigma_2^2 = sigma^2$，合并方差$S_w^2 = ((m-1)S_1^2 + (n-1)S_2^2) / (m + n -2)$，则$ T = (overline(X) - overline(Y) - (mu_1 - mu_2) )/ (S_w sqrt(1/m + 1/n)) tilde t(m + n -2) $
+]
