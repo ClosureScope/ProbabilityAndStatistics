@@ -940,7 +940,6 @@
 #definition[$chi^2$分布][
 
   $X_i tilde N(0, 1)$且独立，$chi^2 = sum_(i=1)^n X_i^2 tilde chi^2 (n)$
-  $ f_(chi^2) (x) = cases(1/(2^(n/2) Gamma(n/2)) x^(n/2 - 1) e^(-x/2) quad &x>0, 0 quad &x<=0) $
 ]
 #proposition[$chi^2$分布的性质][
   + $chi^2 tilde chi^2 (n), EE(chi^2) = n, D(chi^2) = 2 n$
@@ -952,12 +951,13 @@
 #definition[$t$分布][
 
   $X tilde N(0,1), Y tilde chi^2 (n)$，$X, Y$独立，$T = X / sqrt(Y \/ n) tilde t(n)$
-  $ f(t) = Gamma((n+1)/2) / (sqrt(n pi) Gamma(n/2)) (1 + t^2 / n)^(-(n+1)/2), - infinity < t < + infinity $
+
 ]
 
 #proposition[$t$分布的性质][
 
   $T tilde t(n)$
+  + 关于$x = 0$对称
   + $n = 1$，$t$分布就是 Cauchy 分布，期望不存在
   + $n > 1$，期望存在且$EE(T) = 0$
   + $n > 2$，方差存在且$D(T) = n/(n-2)$
@@ -967,14 +967,7 @@
 #definition[$F$分布][
 
   $U tilde chi^2(m), V tilde chi^2(n)$，且$U, V$独立，$F = (U\/m) / (V \/ n) tilde F(m, n)$
-  $
-    f(z) = cases(
-      (Gamma((m+n)/2))/(Gamma(m/2) Gamma(n/2))
-      (m/n)^(m/2) z^(m/2-1)
-      (1 + m/n z)^(-(m+n)/2) quad & z > 0,
-      0 quad & z <= 0
-    )
-  $
+
 ]
 
 #proposition[$F$分布的性质][
@@ -1002,6 +995,119 @@
 
   两样本间相互独立
 
-  + $F = (S_1^2 sigma_2^2) / (S_2^2 sigma_1^2) tilde F(n-1, m-1)$
-  + 若$sigma_1^2 = sigma_2^2 = sigma^2$，合并方差$S_w^2 = ((m-1)S_1^2 + (n-1)S_2^2) / (m + n -2)$，则$ T = (overline(X) - overline(Y) - (mu_1 - mu_2) )/ (S_w sqrt(1/m + 1/n)) tilde t(m + n -2) $
+  + $F = (S_1^2 \/ sigma_1^2) / (S_2^2 \/ sigma_2^2) tilde F(n-1, m-1)$
+  + 若$sigma_1^2 = sigma_2^2 = sigma^2$，合并方差$S_w^2 = ((n-1)S_1^2 + (m-1)S_2^2) / (m + n -2)$，则$ T = (overline(X) - overline(Y) - (mu_1 - mu_2) )/ (S_w sqrt(1/m + 1/n)) tilde t(m + n -2) $
 ]
+= 参数估计
+== 点估计法
+=== 频率替代法
+#definition[频率替代法][
+  用频率代替概率
+]
+=== 矩估计法
+#definition[矩估计法][
+  解方程组总体矩$=$样本矩
+]
+
+=== 极大似然估计法
+#definition[极大似然估计法][
+
+  似然函数为
+  $ L(theta) = product_(i=1)^n f(x_i | theta) $
+  极大似然估计为
+  $ hat(theta) = arg max_theta L(theta) $
+  求解
+  $ (d ln L(theta)) / (d theta) = 0 $
+]
+
+#proposition[极大似然估计法的不变性原理][
+
+  设$hat(theta)$是$theta$的极大似然估计，$g(theta)$是$theta$的连续函数，则$hat(g) = g(hat(theta))$是$g = g(theta)$的极大似然估计
+]
+== 估计量的评价标准
+=== 无偏性
+#definition[无偏性][
+  $ EE(hat(theta)) = theta $
+]
+#proposition[矩估计的无偏性讨论][
+  - 样本$k$阶原点矩是总体$k$阶原点矩的无偏估计
+  - $k>=2$，样本$k$阶中心矩不是总体$k$阶中心矩的无偏估计
+]
+
+=== 有效性
+#definition[有效性][
+
+  $hat(theta)_1, hat(theta)_2$均为$theta$的无偏估计量，若$D(hat(theta)_1) < D(hat(theta)_2)$，称$hat(theta)_1$比$hat(theta)_2$有效
+]
+
+#theorem[Cramer-Rao 不等式][
+
+  若$hat(theta)$是$theta$的无偏估计量，则
+  $ D(hat(theta)) >= 1/(n cal(I)(theta)) $
+  $ cal(I)(theta) = EE[((partial ln Pr(X; theta))/(partial theta))^2]=EE[((partial ln f(X; theta))/(partial theta))^2] $
+  称为 Fisher 信息量
+]
+#corollary[][
+
+  $g(theta)$可微，$hat(g)(X_1, X_2, dots, X_n)$是$g(theta)$的无偏估计量，则
+  $ D(hat(theta)) >= cal(I)(theta) = 1/(n cal(I)(theta)) $
+]
+#definition[有效估计量][
+
+  设$hat(theta)_0$是$theta$的无偏估计量，如果在$theta$的所有无偏估计量$hat(theta)$中均有$D(hat(theta)_0) < D(hat(theta))$成立，称$hat(theta)_0$是$theta$的有效估计量
+]
+=== 相合性
+#definition[相合性][
+
+  $hat(theta)_n = hat(theta)_n (X_1, X_2, dots, X_n)$
+  $ hat(theta)_n ->^Pr theta $
+  i.e.
+  $ lim_(n->infinity) Pr(abs(hat(theta)_n - theta) < epsilon) = 1 $
+]
+#theorem[][
+  $hat(theta)_n = hat(theta)_n (X_1, X_2, dots, X_n)$无偏，且$lim_(n->infinity) D(hat(theta)_n) = 0$，则$hat(theta)_n$相合
+]
+#proposition[][
+  无偏不一定相合，相合不一定无偏
+]
+== 区间估计
+=== 区间估计的一般概念
+#definition[置信区间][
+
+  $ Pr(hat(theta)_1 < theta < hat(theta)_2) = 1 - alpha $
+]
+#definition[枢轴量][
+
+  一个样本函数
+  + 含有待估参数且没有其他任何未知参数
+  + 分布已确定且不依赖于任何未知参数
+]
+#strategy[求置信区间][
+  + 确定一个合适的枢轴量$U(X_1, X_2, dots, X_n; theta)$
+  + 由给定的置信度$1-alpha$，确定满足$Pr(a < U < b) = 1 - alpha$的$a, b$
+  + 利用不等式变形得$Pr(hat(theta)_1 < theta < hat(theta)_2) = 1- alpha$，得到置信区间$(hat(theta_1), hat(theta)_2)$
+]
+=== 单个正态总体参数的置信区间
++ $mu$
+  + $sigma^2$已知$ U = (overline(X) - mu)/(sigma \/ sqrt(n)) tilde N(0,1) $
+  + $sigma^2$未知$ T = (overline(X) - mu)/(S \/ sqrt(n)) tilde t(n - 1) $
++ $sigma^2$
+  + $mu$已知$ chi^2 = 1/sigma^2 sum_(i=1)^n (X_i - mu)^2 tilde chi^2 (n) $
+  + $mu$未知$ chi^2 = ((n-1)S^2)/sigma^2 tilde chi^2 (n-1) $
+=== 两个正态总体参数的置信区间
++ $mu_1 - mu_2$
+  + $sigma_1^2, sigma_2^2$已知$ U = (overline(X) - overline(Y) - (mu_1 - mu_2))/sqrt(sigma_1^2/n_1 + sigma^2_2 / n_2) tilde N(0, 1) $
+  + $sigma_1^2, sigma_2^2$未知，但$sigma_1^2 = sigma_2^2$$ T = (overline(X) - overline(Y) - (mu_1 - mu_2) )/ (S_w sqrt(1/n_1 + 1/n_2)) tilde t(n_1 + n_2 -2) $
+  + $sigma_1^2, sigma_2^2$未知，但$n_1 = n_2 = n$
+    $ Z_i = X_i - Y_i $
+    $ overline(Z) = overline(X) - overline(Y) $
+    $ S_Z^2 = 1/(n-1) sum_(i=1)^n (Z_i - overline(Z))^2 $
+    $ T = (overline(Z) - (mu_1 - mu_2))/(S_Z \/ sqrt(n)) tilde t(n-1) $
+  + $sigma_1^2, sigma_2^2$未知，但$n_1, n_2$很大$ U = (overline(X) - overline(Y) - (mu_1 - mu_2))/sqrt(S_1^2/n_1 + S^2_2 / n_2) tilde N(0, 1) $
++ $sigma_1^2/sigma_2^2$$ F = (S_1^2 \/ sigma_1^2) / (S_2^2 \/ sigma_2^2) tilde F(n_1 - 1, n_2 - 1) $
+=== 单侧置信区间
+#definition[单侧置信区间][
+  $ Pr(hat(theta)_1 < theta) = 1-alpha $
+  $ Pr(theta < hat(theta)_2) = 1-alpha $
+]
+
